@@ -539,7 +539,8 @@ f.addEventListener('submit',e=>{e.preventDefault();const er=ok(cur);if(er){$('er
  let sent=false;try{if(typeof fbq==='function'){fbq('track','Lead',{content_name:'casamento',investimento:pick('inv'),convidados:pick('conv')});sent=true}}catch(_){}
  if(window.self===window.top)setTimeout(()=>{location.href=url},sent?400:0)});
 // Clique direto no WhatsApp (fora do formulário) = Contact
-document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me/"]');if(!a||a.id==='wa')return;try{if(typeof fbq==='function')fbq('track','Contact',{content_name:'casamento'})}catch(_){}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me/"]');if(!a||a.id==='wa'||typeof fbq!=='function')return;try{fbq('track','Contact',{content_name:'casamento'})}catch(_){return}
+ if(a.target||e.ctrlKey||e.metaKey||e.shiftKey||window.self!==window.top)return;e.preventDefault();setTimeout(()=>{location.href=a.href},400)});
 }
 // Comparação foto original x tratada (só na prévia; no site real fica a escolhida)
 (function(){const ab=document.getElementById('ab'),im=document.getElementById('own-img');if(!ab)return;
