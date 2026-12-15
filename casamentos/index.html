@@ -202,6 +202,15 @@ footer{background:var(--k);color:rgba(255,255,255,.6);padding:52px 0 120px;text-
 .film.tv::before{z-index:1}.film.tv>*:not(video){z-index:2}
 .film.slot{cursor:default;background:repeating-linear-gradient(135deg,#f4f2ee 0 14px,#ece8e1 14px 28px)!important;color:var(--ink);border:2px dashed #cfc6b6}
 .film.slot::before{display:none}.film.slot small{color:var(--gd)}.film.slot u{color:var(--mut)}
+
+/* Depoimentos do Instagram embutidos (site publicado) */
+#trail{grid-auto-columns:min(88%,340px)}
+.film.ig{padding:0;aspect-ratio:auto;height:600px;background:#fff;cursor:auto}
+.film.ig::before{display:none}
+.film.ig iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
+.film.tv .pl{top:14px;left:auto;right:14px;width:44px;height:44px;margin:0;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z' fill='white'/%3E%3Cline x1='23' y1='9' x2='17' y2='15'/%3E%3Cline x1='17' y1='9' x2='23' y2='15'/%3E%3C/svg%3E") center/22px no-repeat;border-color:rgba(255,255,255,.5)}
+.film.tv .pl::after{display:none}
+.film.tv:hover .pl{background-color:rgba(0,0,0,.6)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -445,14 +454,21 @@ const film=([id,t,s],big,src,k='reel')=>src
  :`<a class="film" href="https://www.instagram.com/${k}/${id}/" data-id="${id}" data-k="${k}"><span class="pl" aria-hidden="true"></span><small>${esc(s)}</small><strong>${esc(t)}</strong><u>${big?'Assistir ao depoimento':'Assistir ao filme'}</u></a>`;
 // Depoimentos: até 6 rodando. Vídeo próprio toca mudo no card; toque abre com som.
 const tcard=x=>x.src
- ?`<button type="button" class="film tv" data-src="${esc(MP+x.src)}"><video src="${esc(MP+x.src)}" muted loop playsinline autoplay preload="metadata"></video><span class="pl" aria-hidden="true"></span><small>${esc(x.s)}</small><strong>${esc(x.t)}</strong><u>Ouvir o depoimento</u></button>`
+ ?`<button type="button" class="film tv" data-src="${esc(MP+x.src)}" aria-label="${esc(x.s)}: ${esc(x.t)}. Toque para assistir com som"><video src="${esc(MP+(x.prev||x.src))}" poster="${esc(MP+x.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="pl" aria-hidden="true"></span><small>${esc(x.s)}</small><strong>${esc(x.t)}</strong><u>Toque para ouvir</u></button>`
+ :LIVE?`<div class="film ig"><iframe src="https://www.instagram.com/${x.k||'reel'}/${x.id}/embed/" title="${esc(x.s)}: ${esc(x.t)}" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"></iframe></div>`
  :film([x.id,x.t,x.s],1,null,x.k||'reel');
 // Os vídeos de entrega que o Twyn mandar entram em VIDEOS (até 6) e substituem os do Instagram.
-const VIDEOS=[];
+const VIDEOS=[
+ {src:'depoimentos/DfxQUN0Mmlu.mp4',prev:'depoimentos/DfxQUN0Mmlu-prev.mp4',poster:'depoimentos/DfxQUN0Mmlu.jpg',t:'Casamento com a Nova Tentação',s:'Vídeo de entrega'},
+ {src:'depoimentos/DfVE_cWM5Hr.mp4',prev:'depoimentos/DfVE_cWM5Hr-prev.mp4',poster:'depoimentos/DfVE_cWM5Hr.jpg',t:'Casamento com a Nova Tentação',s:'Vídeo de entrega'},
+ {src:'depoimentos/Dexc7FTuqj9.mp4',prev:'depoimentos/Dexc7FTuqj9-prev.mp4',poster:'depoimentos/Dexc7FTuqj9.jpg',t:'Casamento com a Nova Tentação',s:'Vídeo de entrega'},
+ {src:'depoimentos/DcR9IzDOBwL.mp4',prev:'depoimentos/DcR9IzDOBwL-prev.mp4',poster:'depoimentos/DcR9IzDOBwL.jpg',t:'Casamento com a Nova Tentação',s:'Vídeo de entrega'},
+ {src:'depoimentos/Ddl62DusUjl.mp4',prev:'depoimentos/Ddl62DusUjl-prev.mp4',poster:'depoimentos/Ddl62DusUjl.jpg',t:'Casamento com a Nova Tentação',s:'Vídeo de entrega'}
+];
 $('trail').innerHTML=VIDEOS.length?VIDEOS.map(tcard).join(''):TESTIS.map(tcard).join('');
 // Rolagem automática do carrossel de depoimentos
 (()=>{const r=$('trail');let on=false,hold=false,t;const n=()=>r.children.length;
- const go=()=>{if(!on||hold||reduce||n()<2)return;const c=r.querySelector('.film');const w=c.offsetWidth+14;const end=r.scrollLeft+r.clientWidth>=r.scrollWidth-8;r.scrollTo({left:end?0:r.scrollLeft+w,behavior:'smooth'})};
+ const go=()=>{if(!on||hold||reduce||n()<2||r.querySelector('.ig'))return;const c=r.querySelector('.film');const w=c.offsetWidth+14;const end=r.scrollLeft+r.clientWidth>=r.scrollWidth-8;r.scrollTo({left:end?0:r.scrollLeft+w,behavior:'smooth'})};
  new IntersectionObserver(es=>{on=es[0].isIntersecting}).observe(r);
  ['pointerdown','touchstart','mouseenter'].forEach(e=>r.addEventListener(e,()=>{hold=true;clearTimeout(t);t=setTimeout(()=>hold=false,6000)},{passive:true}));
  setInterval(go,3500)})();
