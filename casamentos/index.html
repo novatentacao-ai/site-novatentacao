@@ -466,6 +466,8 @@ const VIDEOS=[
  {src:'depoimentos/Ddl62DusUjl.mp4',prev:'depoimentos/Ddl62DusUjl-prev.mp4',poster:'depoimentos/Ddl62DusUjl.jpg',t:'Casamento com a Nova Tentação',s:'Vídeo de entrega'}
 ];
 $('trail').innerHTML=VIDEOS.length?VIDEOS.map(tcard).join(''):TESTIS.map(tcard).join('');
+// Garante que as prévias toquem (mudas) quando aparecem na tela e pausem fora dela
+(()=>{const vs=[...document.querySelectorAll('#trail video')];if(!vs.length||!('IntersectionObserver' in window))return;const ob=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:.25});vs.forEach(v=>{v.muted=true;ob.observe(v)})})();
 // Rolagem automática do carrossel de depoimentos
 (()=>{const r=$('trail');let on=false,hold=false,t;const n=()=>r.children.length;
  const go=()=>{if(!on||hold||reduce||n()<2||r.querySelector('.ig'))return;const c=r.querySelector('.film');const w=c.offsetWidth+14;const end=r.scrollLeft+r.clientWidth>=r.scrollWidth-8;r.scrollTo({left:end?0:r.scrollLeft+w,behavior:'smooth'})};
