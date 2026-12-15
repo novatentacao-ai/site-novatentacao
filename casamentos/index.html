@@ -25,8 +25,14 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<!-- PIXEL DA META: cole aqui o código base do pixel antes de publicar no domínio.
-     O formulário já dispara fbq('track','Lead') ao final, quando o pixel existir. -->
+<!-- Meta Pixel (dataset Banda NT, conta NT) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','3448615308710291');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=3448615308710291&amp;ev=PageView&amp;noscript=1"></noscript>
+<!-- End Meta Pixel -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -530,8 +536,11 @@ f.addEventListener('submit',e=>{e.preventDefault();const er=ok(cur);if(er){$('er
  if(cur<3){show(cur+1);if(cur===3)$('nome').focus();return}
  $('sum').innerHTML=[['Data',fmt(val('data'))],['Local',val('local')],['Convidados',pick('conv')],['Investimento',pick('inv')]].map(([k,v])=>`<li><span>${k}</span><b>${esc(v)}</b></li>`).join('');
  const url='https://wa.me/5544991739797?text='+encodeURIComponent(msg());$('wa').href=url;$('wa').hidden=false;$('go').hidden=true;
- try{if(typeof fbq==='function')fbq('track','Lead',{content_name:'casamento',investimento:pick('inv')})}catch(_){}
- if(window.self===window.top)location.href=url});
+ let sent=false;try{if(typeof fbq==='function'){fbq('track','Lead',{content_name:'casamento',investimento:pick('inv'),convidados:pick('conv')});sent=true}}catch(_){}
+ if(window.self===window.top)setTimeout(()=>{location.href=url},sent?400:0)});
+// Clique direto no WhatsApp (fora do formulário) = Contact
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me/"]');if(!a||a.id==='wa'||typeof fbq!=='function')return;try{fbq('track','Contact',{content_name:'casamento'})}catch(_){return}
+ if(a.target||e.ctrlKey||e.metaKey||e.shiftKey||window.self!==window.top)return;e.preventDefault();setTimeout(()=>{location.href=a.href},400)});
 }
 // Comparação foto original x tratada (só na prévia; no site real fica a escolhida)
 (function(){const ab=document.getElementById('ab'),im=document.getElementById('own-img');if(!ab)return;
