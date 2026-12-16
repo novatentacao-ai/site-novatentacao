@@ -374,10 +374,16 @@ footer{background:var(--k);color:rgba(255,255,255,.6);padding:52px 0 120px;text-
       <div class="urg rv d3"><i></i>Um único casamento por noite</div>
     </div>
     <form class="panel rv d1" id="f" novalidate>
-      <div class="prog"><span id="pl">Etapa 1 de 4</span><span id="pt">Data e local</span></div>
+      <div class="prog"><span id="pl">Etapa 1 de 4</span><span id="pt">Contato</span></div>
       <div class="bar"><i id="pb"></i></div>
 
-      <div class="step on" data-t="Data e local">
+      <div class="step on" data-t="Contato">
+        <h3>Para começar, como falamos com você?</h3>
+        <label class="fld"><span>Nome completo</span><input id="nome" placeholder="Ex.: Ana Souza" autocomplete="name" required></label>
+        <label class="fld"><span>WhatsApp com DDD</span><input id="whats" type="tel" inputmode="tel" placeholder="(44) 99999-9999" autocomplete="tel-national" maxlength="16" required></label>
+      </div>
+
+      <div class="step" data-t="Data e local">
         <h3>Quando e onde será o casamento?</h3>
         <label class="fld"><span>Data do casamento</span><input id="data" type="date" required></label>
         <label class="fld"><span>Local e cidade</span><input id="local" placeholder="Espaço de eventos, cidade" autocomplete="off" required></label>
@@ -389,16 +395,12 @@ footer{background:var(--k);color:rgba(255,255,255,.6);padding:52px 0 120px;text-
       </div>
 
       <div class="step" data-t="Investimento">
-        <h3>Qual investimento vocês planejam para a música da festa?</h3>
+        <h3>Vocês estão dispostos a investir R$ 15 mil ou mais na atração do casamento?</h3>
         <div class="opts" id="o-inv"></div>
-        <p class="inv-note">Cachê a partir de R$ 15 mil, mais logística, transporte, alimentação e rider técnico. Som e luz ficam por conta do contratante.</p>
-      </div>
-
-      <div class="step" data-t="Contato">
-        <h3>Como podemos chamar vocês?</h3>
-        <label class="fld"><span>Nome dos noivos</span><input id="nome" placeholder="Ex.: Ana e Pedro" autocomplete="name" required></label>
+        <p class="inv-note">O valor é só do show ao vivo da Nova Tentação, a partir de R$ 15 mil, sem som, luz, decoração ou outras atrações. Logística, transporte, alimentação e rider técnico são à parte.</p>
         <ul class="sum" id="sum"></ul>
       </div>
+
 
       <p class="err" id="err" aria-live="polite"></p>
       <div class="nav2">
@@ -457,7 +459,7 @@ const TESTIS=[
  {id:'Ddl62DusUjl',k:'p',t:'Casamento com a Nova Tentação',s:'Vídeo de entrega'}
 ];
 const CONV=['Até 150 convidados','De 150 a 300 convidados','De 300 a 500 convidados','Mais de 500 convidados'];
-const INV=['Cachê a partir de R$ 15 mil','Abaixo de R$ 15 mil','Ainda estamos definindo'];
+const INV=['Sim, à vista','Sim, parcelado em até 12 vezes','Não possuo este investimento no momento'];
 
 const film=([id,t,s],big,src,k='reel')=>src
  ?`<button type="button" class="film" data-src="${esc(src)}"><span class="pl" aria-hidden="true"></span><small>${esc(s)}</small><strong>${esc(t)}</strong><u>Assistir ao depoimento</u></button>`
@@ -525,16 +527,23 @@ $('mx').onclick=closeM;modal.addEventListener('click',e=>{if(e.target===modal)cl
 const f=$('f'),steps=[...f.querySelectorAll('.step')];let cur=0;
 const val=id=>$(id).value.trim();const pick=n=>(f.querySelector(`input[name=${n}]:checked`)||{}).value||'';
 const fmt=d=>{const [y,mo,da]=d.split('-');return `${da}/${mo}/${y}`};
-const msg=()=>`Olá! Vim pela página de casamentos da Nova Tentação.\n\nNoivos: ${val('nome')}\nData: ${fmt(val('data'))}\nLocal: ${val('local')}\nConvidados: ${pick('conv')}\nInvestimento: ${pick('inv')}\n\nGostaríamos de consultar a disponibilidade.`;
+const msg=()=>`Olá! Vim pela página de casamentos da Nova Tentação.\n\nNome: ${val('nome')}\nWhatsApp: ${val('whats')}\nData: ${fmt(val('data'))}\nLocal: ${val('local')}\nConvidados: ${pick('conv')}\nInvestimento a partir de R$ 15 mil: ${pick('inv')}\n\nGostaríamos de consultar a disponibilidade.`;
 const show=i=>{cur=i;steps.forEach((s,k)=>s.classList.toggle('on',k===i));$('pl').textContent=`Etapa ${i+1} de 4`;$('pt').textContent=steps[i].dataset.t;$('pb').style.width=`${(i+1)*25}%`;$('bk').hidden=i===0;$('err').textContent='';
  const last=i===3;$('go').textContent=last?'Revisar e enviar':'Continuar';if(!last){$('wa').hidden=true;$('go').hidden=false}};
-const ok=i=>{if(i===0){if(!val('data'))return'Informe a data do casamento.';if(!val('local'))return'Informe o local e a cidade.'}
- if(i===1&&!pick('conv'))return'Escolha o número de convidados.';if(i===2&&!pick('inv'))return'Escolha uma opção de investimento.';if(i===3&&!val('nome'))return'Informe o nome dos noivos.';return''};
-f.addEventListener('change',e=>{if(e.target.type==='radio'&&cur<3)setTimeout(()=>{if(!ok(cur))show(cur+1)},280)});
+const dig=v=>v.replace(/\D/g,'');
+const ok=i=>{if(i===0){if(val('nome').split(/\s+/).length<2)return'Informe seu nome completo.';const d=dig(val('whats'));if(d.length<10||d.length>11)return'Informe seu WhatsApp com DDD.'}
+ if(i===1){if(!val('data'))return'Informe a data do casamento.';if(!val('local'))return'Informe o local e a cidade.'}
+ if(i===2&&!pick('conv'))return'Escolha o número de convidados.';if(i===3&&!pick('inv'))return'Escolha uma das respostas sobre o investimento.';return''};
+// Salva o lead no Backstage a cada etapa (já na 1ª, com nome e WhatsApp). Só no site real.
+const LS='https://xehiablqwsnemxpttsjf.supabase.co/functions/v1/lead-site';let lid='';try{lid=sessionStorage.getItem('nt_lead')||''}catch(_){}
+const salva=e=>{if(!/novatentacao\.com\.br$/.test(location.hostname))return;try{fetch(LS,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({id:lid,nome:val('nome'),whats:val('whats'),data:val('data'),local:val('local'),conv:pick('conv'),inv:pick('inv'),etapa:e,pagina:'casamento'})}).then(r=>r.json()).then(j=>{if(j&&j.id){lid=j.id;try{sessionStorage.setItem('nt_lead',lid)}catch(_){}}}).catch(()=>{})}catch(_){}};
+// Máscara do WhatsApp
+$('whats').addEventListener('input',e=>{const d=dig(e.target.value).slice(0,11);e.target.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+f.addEventListener('change',e=>{if(e.target.type==='radio'&&cur<3)setTimeout(()=>{if(!ok(cur)){salva(cur+1);show(cur+1)}},280)});
 $('bk').onclick=()=>show(cur-1);
 f.addEventListener('submit',e=>{e.preventDefault();const er=ok(cur);if(er){$('err').textContent=er;return}
- if(cur<3){show(cur+1);if(cur===3)$('nome').focus();return}
- $('sum').innerHTML=[['Data',fmt(val('data'))],['Local',val('local')],['Convidados',pick('conv')],['Investimento',pick('inv')]].map(([k,v])=>`<li><span>${k}</span><b>${esc(v)}</b></li>`).join('');
+ salva(cur+1);if(cur<3){show(cur+1);if(cur===1)$('data').focus();return}
+ $('sum').innerHTML=[['Nome',val('nome')],['WhatsApp',val('whats')],['Data',fmt(val('data'))],['Local',val('local')],['Convidados',pick('conv')],['Investimento',pick('inv')]].map(([k,v])=>`<li><span>${k}</span><b>${esc(v)}</b></li>`).join('');
  const url='https://wa.me/5544991739797?text='+encodeURIComponent(msg());$('wa').href=url;$('wa').hidden=false;$('go').hidden=true;
  let sent=false;try{if(typeof fbq==='function'){fbq('track','Lead',{content_name:'casamento',investimento:pick('inv'),convidados:pick('conv')});sent=true}}catch(_){}
  if(window.self===window.top)setTimeout(()=>{location.href=url},sent?400:0)});
