@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orçamento da sua festa | Nova Tentação</title>
-<meta name="claude:search" content="Questionário em etapas, no estilo de um jogo, para pedir orçamento de uma banda de pagode ao vivo para casamentos, confraternizações e festas. A pessoa responde perguntas rápidas sobre o evento e o que mais a preocupa e no fim vê três planos com valores e validade. Visual preto, branco e dourado com foto de pista cheia.">
+<meta name="claude:search" content="Questionário em etapas, no estilo de um jogo, para pedir orçamento de uma banda ao vivo para casamentos, confraternizações e festas. A pessoa responde perguntas rápidas sobre o evento e o que mais a preocupa e no fim vê três planos com valores e validade. Visual preto, branco e dourado com foto de pista cheia.">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="description" content="Responda perguntas rápidas sobre a sua festa e veja na hora os planos do Grupo Nova Tentação para o seu evento.">
@@ -259,8 +259,8 @@ const PAPEIS = {
 };
 // Cada medo aponta para uma resposta com fatos já confirmados pela banda.
 const CUIDA = {
-  pista: 'A pista cheia do começo ao fim é o nosso trabalho: pagode ao vivo que todo mundo canta, há mais de 20 anos.',
-  idades: 'É o pagode que todo mundo conhece e canta junto, dos mais novos aos mais velhos.',
+  pista: 'A pista cheia do começo ao fim é o nosso trabalho: show ao vivo que todo mundo canta, há mais de 20 anos.',
+  idades: 'O show que todo mundo conhece e canta junto, dos mais novos aos mais velhos.',
   atraso: 'Horários e duração do show ficam no contrato assinado com a NT Produções Artísticas.',
   some: 'Empresa com CNPJ, contrato assinado e mais de 20 anos de estrada. Mais de 400 apresentações feitas.',
   postura: 'Equipe discreta: entrada e saída sem chamar atenção, fora da pista e refeição nos bastidores, com respeito aos convidados.',
@@ -303,7 +303,7 @@ const STEPS = [
   { k: 'medos', kind: 'many', q: () => 'O que mais te preocupa na festa?', help: () => 'Marque tudo o que tira o seu sono. É isso que a gente resolve.', opts: () => lista(MEDOS, A.tipo).map(([l, c]) => [l, '', l]) },
   { k: 'care', kind: 'care', q: () => 'Isso a gente já resolve para você.' },
   { k: 'prioridade', kind: 'one', q: () => 'O que não pode faltar de jeito nenhum?', opts: () => ['Pista cheia a noite inteira', 'Repertório que todo mundo canta', 'Pontualidade e profissionalismo', 'Segurança de fechar com quem tem nome', 'Um momento especial com a banda'].map((x) => [x, '', x]) },
-  { k: 'clima', kind: 'many', q: () => 'Que clima musical combina com a sua festa?', help: () => 'Pode marcar mais de um.', opts: () => ['Pagode raiz', 'Pagode romântico', 'Pagode anos 90', 'Sucessos do momento', 'Um pouco de tudo'].map((x) => [x, '', x]) },
+  { k: 'clima', kind: 'many', q: () => 'Que clima musical combina com a sua festa?', help: () => 'Pode marcar mais de um.', opts: () => ['Pagode', 'Sertanejo', 'Músicas atuais', 'Arrocha', 'Funk', 'Axé e micareta', 'Um pouco de tudo'].map((x) => [x, '', x]) },
   { k: 'fechados', kind: 'many', q: () => 'O que você já fechou?', help: () => 'Assim a gente já sabe com quem vai alinhar.', opts: () => lista(FECHADOS, A.tipo).map((x) => [x, '', x]) },
   { k: 'inv', kind: 'one', q: () => 'Quanto você pensa em investir na música da festa?', help: () => 'Só para a gente te atender melhor. Os planos aparecem no final.', opts: () => ['Até R$ 10 mil', 'R$ 10 a 15 mil', 'R$ 15 a 20 mil', 'Acima de R$ 20 mil', 'Ainda não defini'].map((x) => [x, '', x]), cheer: 'Última etapa! O seu orçamento já está quase pronto.' },
   { k: 'whats', kind: 'contato', q: () => 'Para onde mandamos o seu orçamento?', help: () => 'Seu orçamento aparece logo em seguida.' },
