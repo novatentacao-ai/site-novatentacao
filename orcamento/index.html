@@ -186,7 +186,7 @@ footer img{height:40px;width:auto;margin:0 auto 12px}
     <h1>Monte o orçamento da sua festa em <em>2 minutos</em></h1>
     <p class="lede">Responda perguntas rápidas sobre o seu evento e veja, no final, os planos da Nova Tentação para o seu perfil.</p>
     <button class="btn" id="start" type="button">Começar agora</button>
-    <ul class="perks"><li><b>+20</b> anos de estrada</li><li><b>+1.000</b> casamentos</li><li><b>+2.000</b> apresentações</li></ul>
+    <ul class="perks"><li><b>+20</b> anos de estrada</li><li><b>+1.000</b> casamentos</li><li><b>+4.000</b> apresentações</li></ul>
   </div>
 </section>
 
@@ -231,7 +231,7 @@ footer img{height:40px;width:auto;margin:0 auto 12px}
     </div>
     <div class="sec">
       <h3>Mais de 20 anos fazendo a pista ferver.</h3>
-      <div class="nums"><div><b>+20</b><small>anos de estrada</small></div><div><b>+1.000</b><small>casamentos</small></div><div><b>+100</b><small>cidades</small></div><div><b>+2.000</b><small>apresentações</small></div></div>
+      <div class="nums"><div><b>+20</b><small>anos de estrada</small></div><div><b>+1.000</b><small>casamentos</small></div><div><b>+100</b><small>cidades</small></div><div><b>+4.000</b><small>apresentações</small></div></div>
       <ul class="where"><li>Uberlândia</li><li>Trancoso</li><li>Balneário Camboriú</li></ul>
     </div>
   </div>
@@ -275,7 +275,7 @@ const CUIDA = {
   idades: 'O show que todo mundo conhece e canta junto, dos mais novos aos mais velhos.',
   atraso: 'Horários e duração do show ficam no contrato assinado com a NT Produções Artísticas.',
   roteiro: 'O repertório e os momentos da festa são alinhados com vocês e com a assessoria antes do dia, seguindo o roteiro do casal.',
-  some: 'Empresa com CNPJ, contrato assinado e mais de 20 anos de estrada. Mais de 2.000 apresentações feitas.',
+  some: 'Empresa com CNPJ, contrato assinado e mais de 20 anos de estrada. Mais de 4.000 apresentações feitas.',
   postura: 'Equipe discreta: entrada e saída sem chamar atenção, fora da pista e refeição nos bastidores, com respeito aos convidados.',
   som: 'Enviamos o nosso rider técnico para quem cuida do som e da luz, para tudo estar pronto no dia.',
   visual: 'Visual alinhado, postura profissional e respeito aos seus convidados, do primeiro ao último minuto.',
@@ -332,7 +332,7 @@ function opt(kind, [l, s, v], on) {
   return `<button type="button" class="opt${kind === 'many' ? ' multi' : ''}" data-v="${esc(v)}" aria-pressed="${on}"><span class="ic"></span><span class="tx"><b>${esc(l)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span></button>`;
 }
 function proof(i) {
-  const P = [['+1.000', 'casamentos tocados pela Nova Tentação.'], ['+20', 'anos de estrada, desde 2006.'], ['+100', 'cidades onde a banda já tocou.'], ['+2.000', 'apresentações no currículo.']];
+  const P = [['+1.000', 'casamentos tocados pela Nova Tentação.'], ['+20', 'anos de estrada, desde 2006.'], ['+100', 'cidades onde a banda já tocou.'], ['+4.000', 'apresentações no currículo.']];
   const p = P[i % P.length]; return `<div class="proof"><b>${p[0]}</b><span>${p[1]}</span></div>`;
 }
 // Vídeos da página de casamentos, um a cada duas telas (pedido do Twyn 22/12).
