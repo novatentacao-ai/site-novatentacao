@@ -106,6 +106,17 @@ button{font:inherit;color:inherit}
 .next{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 30%)}
 .next .btn{width:100%;max-width:640px;margin:0 auto;display:flex}
 .cheer{margin:0 0 18px;padding:10px 14px;border-radius:12px;background:#fbf6ea;font-weight:600;color:var(--gd);font-size:15px}
+.vd{display:flex;gap:14px;align-items:center;width:100%;margin:0 0 22px;padding:10px;border:0;border-radius:18px;background:var(--k);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.vd .vv{position:relative;flex:none;width:96px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#1d1a16}
+.vd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vd .pl{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.8)}
+.vd .pl::after{content:"";position:absolute;left:14px;top:10px;border:8px solid transparent;border-left:12px solid #fff;border-right:0}
+.vd small{display:block;font-size:13px;font-weight:600;color:var(--g2)}
+.vd strong{display:block;font:700 19px/1.2 var(--head);letter-spacing:-.02em;margin:4px 0 8px}
+.vd u{font-size:14px;text-decoration:none;color:rgba(255,255,255,.75)}
+.vm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+.vm video{max-width:100%;max-height:86vh;border-radius:14px;background:#000}
+.vm button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .proof{margin-top:34px;padding:16px 18px;border-radius:16px;background:var(--w2);display:flex;gap:14px;align-items:center;font-size:15px;color:var(--ink)}
 .proof b{font:800 26px/1 var(--head);color:var(--gd);flex:none;letter-spacing:-.03em}
 .legal{font-size:13px;color:var(--mut);margin-top:16px}
@@ -188,6 +199,7 @@ footer img{height:40px;width:auto;margin:0 auto 12px}
 </header>
 
 <main id="quiz" hidden></main>
+<div class="vm" id="vm" hidden role="dialog" aria-modal="true" aria-label="Vídeo de casamento"><button type="button" id="vmx" aria-label="Fechar vídeo">×</button><div id="vmb"></div></div>
 <div class="next" id="nextbar" hidden><button class="btn dark" id="next" type="button">Continuar</button></div>
 
 <section id="load" hidden><div><div class="spin"></div><p id="loadtx">Preparando o seu orçamento…</p></div></section>
@@ -322,6 +334,24 @@ function proof(i) {
   const P = [['+1.000', 'casamentos tocados pela Nova Tentação.'], ['+20', 'anos de estrada, desde 2006.'], ['+100', 'cidades onde a banda já tocou.'], ['+2.000', 'apresentações no currículo.']];
   const p = P[i % P.length]; return `<div class="proof"><b>${p[0]}</b><span>${p[1]}</span></div>`;
 }
+// Vídeos da página de casamentos, um a cada duas telas (pedido do Twyn 22/12).
+const VP = '/casamentos/media/depoimentos/';
+const VIDS = ['DfxQUN0Mmlu', 'DfVE_cWM5Hr', 'Dexc7FTuqj9', 'DcR9IzDOBwL', 'Ddl62DusUjl'];
+const VTX = ['Pista cheia do começo ao fim', 'Os noivos cantando junto', 'A festa que os convidados lembram', 'Emoção de verdade, sem roteiro', 'Do primeiro ao último refrão'];
+const VSTEP = { 1: 0, 3: 1, 5: 2, 7: 3, 9: 4 };
+function vcard(i) {
+  const id = VIDS[i];
+  return `<button type="button" class="vd" data-v="${id}" aria-label="Assistir com som: casamento real com o Nova Tentação"><span class="vv"><video src="${VP}${id}-prev.mp4" poster="${VP}${id}.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="pl" aria-hidden="true"></span></span><span><small>Casamento real com o Nova Tentação</small><strong>${esc(VTX[i])}</strong><u>Toque para assistir com som</u></span></button>`;
+}
+function abreVideo(id) {
+  $('vmb').innerHTML = `<video src="${VP}${id}.mp4" poster="${VP}${id}.jpg" controls autoplay playsinline></video>`;
+  $('vm').hidden = false;
+}
+function fechaVideo() { $('vmb').innerHTML = ''; $('vm').hidden = true; }
+document.addEventListener('click', (e) => { const b = e.target.closest('.vd'); if (b) { e.preventDefault(); abreVideo(b.dataset.v); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vm').hidden) fechaVideo(); });
+$('vmx').addEventListener('click', fechaVideo);
+$('vm').addEventListener('click', (e) => { if (e.target.id === 'vm') fechaVideo(); });
 function render() {
   const s = STEPS[at]; const q = $('quiz');
   const total = STEPS.length; const pct = Math.round((at / total) * 100);
@@ -330,7 +360,7 @@ function render() {
   $('back').disabled = at === 0;
   const cheer = typeof s.cheer === 'function' ? s.cheer() : s.cheer;
   const prev = STEPS[at - 1]; const prevCheer = prev && (typeof prev.cheer === 'function' ? prev.cheer() : prev.cheer);
-  let h = `<div class="step">${prevCheer ? `<p class="cheer">${esc(prevCheer)}</p>` : ''}<span class="kick">${esc(tipo() && A.tipo ? tipo().l : 'Orçamento')}</span><h2>${esc(s.q())}</h2>${s.help ? `<p class="help">${esc(s.help())}</p>` : ''}`;
+  let h = `<div class="step">${prevCheer ? `<p class="cheer">${esc(prevCheer)}</p>` : ''}${VSTEP[at] !== undefined ? vcard(VSTEP[at]) : ''}<span class="kick">${esc(tipo() && A.tipo ? tipo().l : 'Orçamento')}</span><h2>${esc(s.q())}</h2>${s.help ? `<p class="help">${esc(s.help())}</p>` : ''}`;
   if (s.kind === 'one' || s.kind === 'many') {
     const cur = A[s.k];
     h += `<div class="opts${s.two ? ' two' : ''}">${s.opts().map((o) => opt(s.kind, o, s.kind === 'many' ? cur.includes(o[2]) : cur === o[2])).join('')}</div>`;
