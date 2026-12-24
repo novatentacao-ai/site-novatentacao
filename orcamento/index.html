@@ -519,6 +519,27 @@ const hot = window.claude && window.claude.hot;
 if (hot) { hot.snapshot(() => ({ A, at })); hot.ready((d) => { if (d && d.A) voltarDe(d); else { try { voltarDe(JSON.parse(sessionStorage.getItem('nt_orc'))); } catch (_) {} } }); }
 else { try { voltarDe(JSON.parse(sessionStorage.getItem('nt_orc'))); } catch (_) {} }
 
+// Link personalizado: novatentacao.com.br/orcamento/?c=<código do lead no Backstage>. A página busca só nome, data, cidade e convidados.
+(async () => {
+  const c = new URLSearchParams(location.search).get('c') || '';
+  if (!/^[0-9a-f]{32}$/.test(c) || !NO_SITE || A.nome) return;
+  try {
+    const r = await fetch(API + '?c=' + c); if (!r.ok) return;
+    const d = await r.json(); if (!d.ok || A.nome) return;
+    A.id = c;
+    if (d.tipo && TIPOS.some((t) => t.id === d.tipo)) A.tipo = d.tipo;
+    if (d.nome) A.nome = d.nome;
+    if (d.data) { A.data = d.data; A.semData = false; }
+    if (d.cidade) A.cidade = d.cidade;
+    if (['Até 100', '100 a 200', '200 a 350', 'Mais de 350'].includes(d.conv)) A.conv = d.conv;
+    if (A.nome) {
+      const h = document.querySelector('#intro h1');
+      h.innerHTML = esc(A.nome) + ', o seu orçamento fica pronto em <em>2 minutos</em>';
+      document.querySelector('#intro .lede').textContent = 'Já guardamos o que vocês contaram. Confirme as respostas e veja, no final, os planos da Nova Tentação para a sua festa.';
+    }
+  } catch (_) {}
+})();
+
 if (!NO_SITE) $('preview').hidden = false;
 }
 </script>
