@@ -288,14 +288,14 @@ const MEDOS = {
   outro: [['Pista vazia','pista'],['Banda que não anima os convidados','pista'],['Repertório que não agrada todas as idades','idades'],['Som ruim ou alto demais','som']],
 };
 const FECHADOS = {
-  casamento: ['Local da festa','Buffet','Som e luz','Assessoria ou cerimonial','Decoração','Ainda nada'],
-  corp: ['Local','Buffet','Som e luz','Agência de eventos','Ainda nada'],
-  outro: ['Local','Buffet','Som e luz','Decoração','Ainda nada'],
+  casamento: ['Local da festa','Buffet','Assessoria ou cerimonial','Decoração','Ainda nada'],
+  corp: ['Local','Buffet','Agência de eventos','Ainda nada'],
+  outro: ['Local','Buffet','Decoração','Ainda nada'],
 };
 const lista = (o, t) => o[t] || o.outro;
 
 // ---------- estado ----------
-const A = { tipo: '', papel: '', nome: '', data: '', semData: false, cidade: '', local: '', conv: '', medos: [], prioridade: '', clima: [], fechados: [], inv: '', whats: '', contato: '', horario: '', plano: '', ligar: false, validade: '', id: '' };
+const A = { tipo: '', papel: '', nome: '', data: '', semData: false, cidade: '', local: '', conv: '', medos: [], prioridade: '', clima: [], fechados: [], som: '', atracoes: '', horasFesta: '', horasBanda: '', inv: '', whats: '', contato: '', horario: '', plano: '', ligar: false, validade: '', id: '' };
 let at = -1; // -1 = abertura, STEPS.length = resultado
 const $ = (i) => document.getElementById(i);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -320,6 +320,10 @@ const STEPS = [
   { k: 'prioridade', kind: 'one', q: () => 'O que não pode faltar de jeito nenhum?', opts: () => ['Pista cheia a noite inteira', 'Repertório que todo mundo canta', 'Pontualidade e profissionalismo', 'Segurança de fechar com quem tem nome', 'Um momento especial com a banda'].map((x) => [x, '', x]) },
   { k: 'clima', kind: 'many', q: () => 'Que clima musical combina com a sua festa?', help: () => 'Pode marcar mais de um.', opts: () => ['Pagode', 'Sertanejo', 'Músicas atuais', 'Arrocha', 'Funk', 'Axé e micareta', 'Um pouco de tudo'].map((x) => [x, '', x]) },
   { k: 'fechados', kind: 'many', q: () => 'O que você já fechou?', help: () => 'Assim a gente já sabe com quem vai alinhar.', opts: () => lista(FECHADOS, A.tipo).map((x) => [x, '', x]) },
+  { k: 'som', kind: 'one', q: () => 'Você já tem empresa de som e luz contratada?', help: () => 'Assim a gente já alinha o rider técnico com quem cuida do som e da luz.', opts: () => ['Sim, já contratei', 'Ainda não', 'O local já oferece'].map((x) => [x, '', x]) },
+  { k: 'atracoes', kind: 'one', q: () => 'Vai ter outras atrações na festa além da banda?', opts: () => ['Não, só a banda', 'Sim, DJ', 'Sim, outra banda ou cantor', 'Sim, outra atração', 'Ainda não sei'].map((x) => [x, '', x]) },
+  { k: 'horasFesta', kind: 'one', q: () => 'Quantas horas de festa você vai ter?', opts: () => ['Até 4 horas', 'De 4 a 6 horas', 'De 6 a 8 horas', 'Mais de 8 horas', 'Ainda não sei'].map((x) => [x, '', x]) },
+  { k: 'horasBanda', kind: 'one', q: () => 'Quantas horas você gostaria que a banda tocasse?', help: () => 'O show da banda vai de 1 a 3 horas.', opts: () => ['1 hora', '2 horas', '3 horas'].map((x) => [x, '', x]) },
   { k: 'inv', kind: 'one', q: () => 'Quanto você pensa em investir na música da festa?', help: () => 'Só para a gente te atender melhor. Os planos aparecem no final.', opts: () => ['Até R$ 15 mil', 'R$ 15 a 20 mil', 'R$ 20 a 25 mil', 'Acima de R$ 25 mil', 'Ainda não defini'].map((x) => [x, '', x]), cheer: 'Última etapa! O seu orçamento já está quase pronto.' },
   { k: 'whats', kind: 'contato', q: () => 'Para onde mandamos o seu orçamento?', help: () => 'Seu orçamento aparece logo em seguida.' },
 ];
