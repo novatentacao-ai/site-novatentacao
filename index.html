@@ -68,6 +68,41 @@ a{color:inherit}
 </div></header>
 
 <style>
+.lanc{background:linear-gradient(90deg,var(--red),#a8263c);color:#fff}
+.lanc .wrap{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;padding-block:14px}
+.lanc .tag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.25);padding:4px 10px;border-radius:999px}
+.lanc .tt{font-stretch:115%;font-weight:900;font-size:clamp(17px,2vw,22px);line-height:1.15}
+.lanc .tt small{display:block;font-weight:500;font-stretch:100%;font-size:14px;opacity:.92}
+.lanc .cd{display:flex;gap:10px;margin-left:auto;font-variant-numeric:tabular-nums}
+.lanc .cd div{text-align:center;min-width:44px}.lanc .cd b{display:block;font-size:22px;line-height:1;font-weight:900}.lanc .cd span{font-size:11px;opacity:.85}
+.lanc .btn{background:#fff;color:#a8263c;min-height:44px}
+@media(max-width:700px){.lanc .cd{margin-left:0}}
+</style>
+<section class="lanc" id="lancamento" aria-label="Novo lançamento"><div class="wrap">
+  <span class="tag" data-lanc-tag>Lançamento 18/12</span>
+  <p class="tt" style="margin:0">Cheia de Manias (Ao Vivo)<small data-lanc-sub>Faça o pré-save e concorra a um Pix de R$ 200</small></p>
+  <div class="cd" data-cd aria-live="off"><div><b data-d>0</b><span>dias</span></div><div><b data-h>0</b><span>horas</span></div><div><b data-m>0</b><span>min</span></div></div>
+  <a class="btn" data-lanc-btn href="https://ffm.to/novatentacao-cheiademanias" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><use href="#i-spo"/></svg>Fazer pré-save</a>
+</div></section>
+<script>
+(function(){
+  var alvo=new Date('2026-12-18T00:00:00-03:00').getTime(),el=document.querySelector('[data-cd]');
+  function t(){
+    var r=alvo-Date.now();
+    if(r<=0){el.remove();
+      document.querySelector('[data-lanc-tag]').textContent='Já disponível';
+      document.querySelector('[data-lanc-sub]').textContent='O novo single da Nova Tentação, ao vivo';
+      document.querySelector('[data-lanc-btn]').lastChild.textContent='Ouvir agora';return;}
+    el.querySelector('[data-d]').textContent=Math.floor(r/864e5);
+    el.querySelector('[data-h]').textContent=Math.floor(r/36e5)%24;
+    el.querySelector('[data-m]').textContent=Math.floor(r/6e4)%60;
+    setTimeout(t,30000);
+  }
+  t();
+})();
+</script>
+
+<style>
 .hero{position:relative;min-height:min(92vh,800px);display:flex;align-items:flex-end;background:#000 url(hero.jpg) center 35%/cover}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,25,25,.15) 30%,rgba(27,25,25,.92) 88%,var(--bg))}
 .hero .wrap{position:relative;padding-bottom:clamp(36px,6vw,72px);width:100%}
